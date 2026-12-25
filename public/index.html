@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Musa</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/conversa.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 20 20"><path d="M2.5 15.5v-11h5l2 2.5h8v8.5z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 20 20"><path d="m7.5 5 5 5-5 5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 20 20"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
+    <symbol id="i-x" viewBox="0 0 20 20"><path d="m5.5 5.5 9 9m0-9-9 9"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 20 20"><path d="M10 2.5 16 5v4.5c0 4-2.6 6.7-6 8-3.4-1.3-6-4-6-8V5z"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M8 4v12"/></symbol>
+    <symbol id="i-details" viewBox="0 0 20 20"><path d="M7.5 5.5H17M7.5 10H17M7.5 14.5H17M3.5 5.5h.5M3.5 10h.5M3.5 14.5h.5"/></symbol>
+    <symbol id="i-diff" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M12 4v12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5"/><path d="m13 13 3.5 3.5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 20 20"><path d="M5 10h.01M10 10h.01M15 10h.01"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 20 20"><rect x="7.5" y="3" width="5" height="9" rx="2.5"/><path d="M5 9.5a5 5 0 0 0 10 0M10 14.5V17"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="10" rx="1.5"/><path d="M13 4H5.500A1.500 1.500 0 0 0 4 5.500V13"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 20 20"><circle cx="6" cy="5" r="1.8"/><circle cx="6" cy="15" r="1.8"/><circle cx="14" cy="7" r="1.8"/><path d="M6 7v6M14 9c0 3-5 2.5-7.500 4.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 20 20"><path d="M15.500 8A6 6 0 1 0 16 11.500M16 4v4h-4"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 20 20"><rect x="2.500" y="5" width="15" height="10" rx="2"/><path d="M5.500 8h.01M8.500 8h.01M11.500 8h.01M14.500 8h.01M7 12h6"/></symbol>
+    <symbol id="i-enter" viewBox="0 0 20 20"><path d="M15.500 5v4.500a2 2 0 0 1-2 2H5M8 8.500l-3 3 3 3"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M12 4v12M14 7h1M14 9.500h1"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 20 20"><path d="M3.500 7h7M14 7h2.500M3.500 13H6M9.500 13h7M12 5v4M8 11v4"/></symbol>
+  </svg>
+
+  <div id="progress" role="progressbar" aria-label="Carregando" hidden></div>
+
+  <aside id="sidebar" aria-label="Projetos e conversas">
+    <div class="side-head">
+      <span class="brand"><img src="/icon.svg" alt="">Musa</span>
+      <button id="side-close" class="icon-button" type="button" aria-label="Recolher a barra lateral" title="Recolher (Ctrl+B)"><svg class="icon"><use href="#i-sidebar"/></svg></button>
+    </div>
+    <div class="side-nav">
+      <button id="new" class="nav" type="button"><svg class="icon"><use href="#i-plus"/></svg><span>Nova conversa</span><kbd>Ctrl N</kbd></button>
+      <button id="search-toggle" class="nav" type="button"><svg class="icon"><use href="#i-search"/></svg><span>Pesquisar</span><kbd>Ctrl K</kbd></button>
+      <div id="nav-extra"></div>
+    </div>
+    <nav id="projects" aria-label="Conversas"></nav>
+    <div class="side-bottom">
+      <button id="account" class="nav" type="button" aria-haspopup="menu" title="Uso do plano"><span class="avatar" aria-hidden="true">M</span><span class="who">Musa<small id="plan"></small></span><svg class="icon"><use href="#i-chevron"/></svg><span id="version" class="sr">Muse Code</span><span id="usage-ring"></span></button>
+    </div>
+  </aside>
+  <div id="scrim" hidden></div>
+
+  <main>
+    <header>
+      <button id="menu" class="icon-button" type="button" aria-label="Mostrar ou esconder a barra lateral" aria-controls="sidebar"><svg class="icon"><use href="#i-sidebar"/></svg></button>
+      <div class="heading">
+        <h1><button id="title" type="button">Nova conversa</button></h1>
+        <input id="title-input" type="text" aria-label="Nome da conversa" maxlength="120" hidden>
+        <button id="title-more" class="icon-button" type="button" aria-label="Opções da conversa" aria-haspopup="menu" hidden><svg class="icon"><use href="#i-chevron"/></svg></button>
+      </div>
+      <!-- cada recurso põe o botão do seu painel aqui; quem a pessoa vê é o menu "Painel" -->
+      <div class="header-tools">
+        <span id="header-extra"></span>
+        <button id="help-toggle" class="icon-button" type="button" aria-label="Ajuda e atalhos" title="Ajuda e atalhos (Ctrl+/)"><svg class="icon"><use href="#i-keyboard"/></svg></button>
+        <button id="diff-toggle" class="icon-button" type="button" aria-label="Alterações" title="Alterações (Ctrl+Shift+D)" aria-pressed="false"><svg class="icon"><use href="#i-diff"/></svg></button>
+      </div>
+      <button id="env-toggle" class="icon-button" type="button" aria-label="Detalhes da conversa" title="Detalhes" aria-pressed="false"><svg class="icon"><use href="#i-details"/></svg></button>
+      <button id="panel-toggle" class="icon-button" type="button" aria-label="Painel lateral" title="Painel lateral: abrir ou fechar (arquivos, terminal, navegador…)" aria-pressed="false"><svg class="icon"><use href="#i-panel"/></svg></button>
+    </header>
+    <div id="banner" role="alert" hidden></div>
+    <section id="page" hidden></section>
+    <div id="scroll" tabindex="-1"><div id="transcript"></div><div id="tail"></div></div>
+    <div id="dock">
+      <div id="pending" aria-live="polite"></div>
+      <div id="queue" hidden></div>
+      <div class="composer-wrap">
+        <div id="autocomplete" role="listbox" aria-label="Sugestões" hidden></div>
+        <form id="composer">
+          <div id="attachments" hidden></div>
+          <div id="recording" role="status" hidden>
+            <span class="rec-dot"></span><span id="rec-time" class="number">0:00</span>
+            <span class="meter"><i id="rec-level"></i></span><span id="rec-hint" class="hint"></span>
+          </div>
+          <p id="rec-text" aria-live="polite"></p>
+          <div class="composer-main">
+            <button id="plus" class="icon-button" type="button" aria-label="Anexar e comandos" title="Anexar e comandos" aria-haspopup="menu"><svg class="icon"><use href="#i-plus"/></svg></button>
+            <label class="sr" for="input">Mensagem para o Muse</label>
+            <textarea id="input" rows="1" aria-controls="autocomplete" aria-expanded="false"></textarea>
+            <kbd id="tab-hint" hidden>Tab</kbd>
+            <button id="send" class="send" type="submit" aria-label="Enviar" title="Enviar (Enter)"><svg class="icon"><use href="#i-enter"/></svg></button>
+            <button id="stop" class="icon-button stop" type="button" aria-label="Parar" title="Parar (Esc)" hidden><svg class="icon"><use href="#i-stop"/></svg></button>
+            <button id="mic" class="icon-button" type="button" aria-label="Falar em vez de digitar" title="Falar (Alt+V)" aria-pressed="false"><svg class="icon"><use href="#i-mic"/></svg></button>
+          </div>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
+        </form>
+      </div>
+      <div class="below">
+        <div class="below-left">
+          <button id="folder" class="chip" type="button" aria-haspopup="menu"></button>
+        </div>
+        <div class="below-right">
+          <button id="model" class="chip" type="button" aria-haspopup="menu" title="Modelo (Ctrl+Shift+I)"></button>
+          <button id="effort" class="chip" type="button" aria-haspopup="menu" title="Raciocínio (Ctrl+Shift+E)" hidden></button>
+          <button id="mode" class="chip" type="button" aria-haspopup="menu" title="Aprovação (Ctrl+Shift+M)"></button>
+          <button id="context" class="chip" type="button" aria-haspopup="menu" hidden></button>
+        </div>
+      </div>
+      <p id="empty-rules" class="rules-note"></p>
+    </div>
+    <div id="drawer" hidden></div>
+  </main>
+
+  <aside id="panel" aria-label="Painel lateral" hidden></aside>
+  <div id="drop" hidden><p>Solte as imagens aqui</p></div>
+
+  <dialog id="finder" aria-label="Pesquisar conversas">
+    <input id="finder-input" type="text" role="combobox" aria-expanded="true" aria-controls="finder-list" aria-label="Pesquisar por nome ou pasta" placeholder="Pesquisar conversas por nome ou pasta" autocomplete="off" spellcheck="false">
+    <ul id="finder-list" role="listbox" aria-label="Conversas"></ul>
+  </dialog>
+
+  <dialog id="picker" aria-labelledby="picker-title">
+    <h2 id="picker-title">Escolher pasta do projeto</h2>
+    <form id="picker-form">
+      <label class="sr" for="picker-path">Caminho da pasta</label>
+      <input id="picker-path" type="text" spellcheck="false" autocomplete="off">
+      <button class="button" type="submit">Ir</button>
+    </form>
+    <p id="picker-error" role="alert" hidden></p>
+    <ul id="picker-list"></ul>
+    <div class="picker-actions">
+      <button id="picker-cancel" class="button" type="button">Cancelar</button>
+      <button id="picker-choose" class="button primary" type="button">Usar esta pasta</button>
+    </div>
+  </dialog>
+
+  <dialog id="bypass" aria-labelledby="bypass-title">
+    <h2 id="bypass-title">Ignorar permissões?</h2>
+    <p>O Muse vai rodar comandos e mexer em arquivos de <strong>qualquer pasta do computador</strong>, com acesso à internet, sem perguntar. Um comando errado pode apagar coisas sem volta.</p>
+    <p class="hint">Conversa nova, ou a Musa aberta de novo, volta a perguntar.</p>
+    <form method="dialog" class="picker-actions">
+      <button class="button" type="submit" value="" autofocus>Cancelar</button>
+      <button class="button primary" type="submit" value="ok">Ignorar permissões</button>
+    </form>
+  </dialog>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <h2 id="help-title" tabindex="-1" autofocus>Ajuda e atalhos</h2>
+    <h3>Na tela</h3>
+    <ul>
+      <li>Arraste a borda do painel da direita ou do terminal para mudar o tamanho. No painel, dois cliques na borda voltam ao normal.</li>
+      <li>O botão <strong>Painel</strong>, no canto de cima, abre e fecha o painel da direita. O <strong>+</strong> dele abre outra aba: alterações, arquivos, navegador, plano, conversa paralela, tarefas ou o terminal.</li>
+      <li><strong>Configurações</strong>, no rodapé da barra lateral, junta aparência, detalhe da conversa, microfone, avisos do Windows e uso.</li>
+      <li>Para trocar de microfone, também dá para clicar nele com o botão direito.</li>
+      <li>Em <strong>Recentes</strong>, o botão que aparece ao passar o mouse agrupa as conversas por data, situação ou pasta.</li>
+      <li>Nos menus de modelo e de aprovação, o número escolhe o item. No menu de pasta, Shift+Delete tira a pasta da lista.</li>
+      <li>Clique no título para renomear a conversa. Imagens podem ser coladas ou arrastadas para a caixa.</li>
+    </ul>
+    <h3>Teclado</h3>
+    <dl>
+      <dt><kbd>Enter</kbd></dt><dd>Enviar (com o Muse trabalhando, manda um recado agora)</dd>
+      <dt><kbd>Ctrl Enter</kbd></dt><dd>Colocar na fila</dd>
+      <dt><kbd>Shift Enter</kbd></dt><dd>Pular linha</dd>
+      <dt><kbd>Tab</kbd></dt><dd>Aceitar a sugestão em cinza</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Parar o Muse, cancelar a gravação ou fechar um menu</dd>
+      <dt><kbd>Alt V</kbd></dt><dd>Começar ou terminar de falar</dd>
+      <dt><kbd>/</kbd> <kbd>@</kbd></dt><dd>Comandos e habilidades · citar um arquivo</dd>
+      <dt><kbd>Ctrl N</kbd></dt><dd>Conversa nova</dd>
+      <dt><kbd>Ctrl K</kbd></dt><dd>Pesquisar conversas (setas escolhem, Enter abre)</dd>
+      <dt><kbd>Ctrl B</kbd></dt><dd>Mostrar ou esconder a barra lateral</dd>
+      <dt><kbd>Ctrl Tab</kbd></dt><dd>Próxima conversa (na janela própria)</dd>
+      <dt><kbd>Ctrl O</kbd></dt><dd>Detalhe da conversa: normal, detalhado ou resumido</dd>
+      <dt><kbd>Ctrl Shift D</kbd></dt><dd>Alterações nos arquivos</dd>
+      <dt><kbd>Ctrl \</kbd></dt><dd>Fechar o painel da direita</dd>
+      <dt><kbd>Ctrl Shift B</kbd></dt><dd>Navegador</dd>
+      <dt><kbd>Ctrl S</kbd></dt><dd>Salvar o arquivo aberto em Arquivos</dd>
+      <dt><kbd>Ctrl Shift I</kbd></dt><dd>Modelo</dd>
+      <dt><kbd>Ctrl Shift E</kbd></dt><dd>Raciocínio</dd>
+      <dt><kbd>Ctrl Shift M</kbd></dt><dd>Aprovação</dd>
+      <dt><kbd>Ctrl /</kbd></dt><dd>Esta ajuda</dd>
+    </dl>
+    <dl id="help-shortcuts"></dl>
+    <h3>Comandos (digite na caixa)</h3>
+    <dl id="help-commands"></dl>
+    <div class="picker-actions"><button id="help-close" class="button" type="button">Fechar</button></div>
+  </dialog>
+</body>
+</html>

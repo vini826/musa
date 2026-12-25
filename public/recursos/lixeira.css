@@ -1,0 +1,13 @@
+/* Confirmação de apagar e a lista das conversas apagadas. */
+dialog.confirm-delete { width: min(440px, calc(100vw - 32px)); }
+dialog.confirm-delete h2 { margin-top: 0; }
+dialog.confirm-delete p { overflow-wrap: anywhere; }
+dialog.confirm-delete form { margin-top: 18px; }
+.button.destroy { color: var(--bad); }
+.button.destroy:hover:not(:disabled) { background: var(--bad-tint); }
+.trash { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.trash-list { align-self: stretch; margin: 0; padding: 0; list-style: none; }
+.trash-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.trash-text { flex: 1 1 200px; min-width: 0; }
+.trash-text strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.trash-text small { color: var(--soft); }

@@ -1,0 +1,127 @@
+/* A conversa (public/transcript.js). Carregado depois de style.css, usando as mesmas variáveis. */
+/* A cor própria (ameixa) é o --accent de style.css; aqui ela só aparece em detalhes. */
+#transcript { gap: 8px; }
+#transcript > .fresh, #transcript .group-body > .fresh { animation: musa-in 200ms cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes musa-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* mensagens */
+.msg.mine { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; margin-top: 12px; }
+#transcript > .msg.mine:first-child { margin-top: 0; }
+:is(#transcript, #tail) .msg.mine .user { max-width: 85%; margin: 0; padding: 10px 16px; border-radius: 12px; background: var(--tint); }
+.user .quote { margin: 0 0 6px; padding-left: 10px; border-left: 2px solid var(--control); color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+#transcript > .agent { padding-block: 2px; }
+
+/* a cópia que aparece na hora do envio: igual à de verdade, para a troca não se notar */
+#tail .msg.mine { font-size: var(--text-size, 15px); line-height: calc(var(--text-size, 15px) + 7px); animation: musa-in 200ms cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* ações da mensagem: aparecem com o mouse ou o foco */
+.msg-actions { display: flex; align-items: center; gap: 2px; min-height: 24px; color: var(--soft); opacity: 0; transition: opacity 120ms; }
+.msg:hover .msg-actions, .agent:hover > .msg-actions, .msg-actions:focus-within, .msg-actions.speaking { opacity: 1; transition-delay: 100ms; }
+.agent > .msg-actions { margin: 4px 0 -2px -5px; }
+.msg-actions .act { width: 26px; height: 24px; }
+.msg-time { padding: 0 6px; font-size: 12px; white-space: nowrap; }
+/* ramificar copia a conversa inteira: só na última resposta */
+#transcript > .agent:not(:nth-last-child(1 of .agent)) .act-fork { display: none; }
+@media (hover: none) { .msg-actions { opacity: 1; } }
+
+/* grupo de ações numa linha só */
+.group > summary {
+  display: flex; align-items: center; gap: 6px; width: fit-content; max-width: calc(100% + 12px); margin-inline: -6px; padding: 3px 6px;
+  border-radius: 6px; color: var(--soft); font-size: 13.5px; cursor: pointer; list-style: none;
+}
+.group > summary::-webkit-details-marker { display: none; }
+.group > summary:hover { background: var(--tint); color: var(--ink); }
+.group-text { min-width: 0; overflow-wrap: anywhere; }
+.group-text code { font-size: 0.92em; }
+.group-text .patch { display: inline-flex; vertical-align: baseline; }
+.group > summary > .icon { width: 12px; flex: none; transition: transform 120ms cubic-bezier(0.32, 0.72, 0, 1); }
+.group[open] > summary > .icon { transform: rotate(90deg); }
+.group.busy > summary::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--accent); animation: pulse 1.4s ease-in-out infinite; }
+.group-body { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 2px 3px; padding-left: 12px; border-left: 1px solid var(--line); }
+body[data-detail="brief"] #transcript .group { display: none; }
+
+/* cada ação */
+.row .state.completed { color: var(--soft); }
+.row summary .perm { flex: none; margin-left: auto; font-size: 12px; white-space: nowrap; }
+.row summary .patch ~ .perm { margin-left: 0; }
+.row summary .perm + .icon:last-child { margin-left: 0; }
+.row summary .perm.asking { color: var(--accent); font-weight: 600; }
+.group-body .row[open] { padding: 1px 10px 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); }
+.group-body .row[open] > summary:hover { background: none; }
+.group-body .row[open] > .tool-body { padding-left: 0; }
+.tool-body pre.command::before { content: "$ "; color: var(--soft); }
+.tool-body pre.output { max-height: 240px; }
+
+/* cartão de alterações no fim do turno */
+.changes {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--raised); text-align: left; font-size: 14px;
+}
+.changes:hover { background: var(--tint); }
+.changes strong { min-width: 0; font-weight: 600; }
+.changes-open { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--soft); font-size: 13px; white-space: nowrap; }
+.changes-open .icon { width: 12px; }
+
+/* tarefas */
+.todo-card { border-radius: 10px; }
+.todo { max-height: 232px; }
+.todo li { align-items: center; gap: 10px; min-height: 30px; }
+.todo li > .icon { margin: 0; }
+.todo li.completed > .icon { color: var(--soft); }
+.todo-mark { width: 13px; height: 13px; flex: none; margin-inline: 0.5px; border: 1.5px dashed var(--control); border-radius: 50%; }
+.todo li.inProgress .todo-mark { border: 0; background: var(--accent); }
+
+/* linha de andamento */
+.activity-open {
+  display: flex; align-items: center; gap: 9px; margin-inline: -6px; padding: 3px 6px; border: 0; border-radius: 6px;
+  background: none; color: inherit; text-align: left;
+}
+.activity-open:hover:not(:disabled) { background: var(--tint); }
+.activity-open:disabled { opacity: 1; }
+.activity-open:disabled > .icon { visibility: hidden; }
+.activity-open > .icon { width: 12px; }
+.glyph { display: inline-flex; align-items: center; justify-content: space-between; width: 12px; height: 12px; }
+.glyph i { width: 2.5px; height: 12px; border-radius: 2px; background: var(--accent); animation: musa-wave 1s ease-in-out infinite; }
+.glyph i:nth-child(2) { animation-delay: -0.66s; }
+.glyph i:nth-child(3) { animation-delay: -0.33s; }
+.waiting .glyph i { transform: scaleY(0.4); animation: none; }
+@keyframes musa-wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.shimmer {
+  background: linear-gradient(120deg, var(--soft) 42%, var(--ink) 50%, var(--soft) 58%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: musa-shimmer 2.2s linear infinite;
+}
+@keyframes musa-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* pedido de aprovação, junto à caixa de mensagem */
+#pending .approval { background: var(--raised); border-color: var(--control); font-size: 14px; }
+#pending .approval h2 .icon { color: var(--accent); }
+/* os botões nunca saem da tela: a caixa do comando encolhe (e rola) para o cartão caber */
+#pending .approval { display: flex; flex-direction: column; max-height: calc(50vh - 8px); overflow-y: auto; }
+#pending .approval > * { flex: none; }
+#pending .approval > pre { flex: 0 1 auto; min-height: 58px; max-height: 200px; background: var(--side); }
+#pending .approval > .choices { position: sticky; bottom: -14px; margin-block: -4px -14px; padding-block: 4px 14px; background: var(--raised); }
+.approval-folder { display: flex; align-items: center; gap: 6px; color: var(--soft); font-size: 12.5px; }
+.approval-folder .icon { width: 14px; }
+.approval-folder span { min-width: 0; overflow-wrap: anywhere; }
+.long-note { color: var(--ask-ink); font-size: 12.5px; font-weight: 600; }
+#pending .approval .choices .first-yes { margin-left: auto; }
+
+/* descer ao fim */
+.to-bottom {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; z-index: 2; display: grid; place-items: center;
+  width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--raised); color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.to-bottom:hover { background: var(--tint); }
+
+/* barrinha do texto selecionado */
+.selection-bar { position: fixed; z-index: 5; display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); box-shadow: var(--shadow); }
+.selection-bar button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 0; border-radius: 6px; background: none; font-size: 13px; white-space: nowrap; }
+.selection-bar button:hover { background: var(--tint); }
+
+/* Imagens enviadas: miniaturas acima do texto, do mesmo lado. */
+:is(#transcript, #tail) .msg.mine .user-pictures { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 85%; align-self: flex-end; margin-bottom: 6px; }
+:is(#transcript, #tail) .user-picture { width: 156px; height: 156px; padding: 4px; border: 1px solid var(--control); border-radius: 12px; background: none; cursor: zoom-in; }
+:is(#transcript, #tail) .user-picture img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+dialog.picture-zoom { width: auto; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); padding: 0; border: 0; background: none; cursor: zoom-out; }
+dialog.picture-zoom img { display: block; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); border-radius: 10px; }

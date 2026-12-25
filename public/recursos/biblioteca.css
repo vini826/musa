@@ -1,0 +1,75 @@
+/* Páginas Projetos e Biblioteca */
+.bib { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.bib-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bib-head h2 { flex: 1; min-width: 140px; font-size: 1.35rem; font-weight: 650; line-height: 1.25; }
+.bib-search { width: 220px; }
+.bib select { min-height: 32px; max-width: 220px; padding: 3px 8px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--raised); font-size: 0.85rem; }
+.bib-grid { display: grid; gap: 12px; align-items: stretch; }
+.bib-projects { grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); }
+.bib-files { grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); }
+.bib-grid > .skeleton, .bib-empty { grid-column: 1 / -1; }
+.bib-empty { display: grid; justify-items: center; gap: 10px; padding: 48px 16px; border: 1px dashed var(--line); border-radius: 12px; color: var(--soft); text-align: center; }
+
+.bib-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }
+.bib-card-head { display: flex; align-items: center; gap: 8px; }
+.bib-card-head > .icon { color: var(--accent); }
+.bib-card h3 { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95rem; font-weight: 650; }
+/* O fim do caminho é o que distingue: corta no começo. */
+.bib-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; color: var(--soft); font-family: var(--mono); font-size: 0.72rem; }
+.bib-path span { unicode-bidi: plaintext; direction: ltr; }
+.bib-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; color: var(--soft); font-size: 0.8rem; }
+.bib-branch { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.bib-branch .icon { width: 13px; height: 13px; }
+.bib-branch span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bib-warning { color: var(--ask-ink); font-size: 0.8rem; }
+.bib-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+
+.bib-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bib-chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--soft); font-size: 0.8rem; }
+.bib-chips button:hover { background: var(--tint); color: var(--ink); }
+.bib-chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); color: var(--ink); font-weight: 600; }
+.bib-chips span { color: var(--soft); font-weight: 400; font-size: 0.75rem; }
+.bib-notes:empty, .bib-more:empty { display: none; }
+.bib-more { display: flex; justify-content: center; }
+
+.bib-tile { display: flex; flex-direction: column; min-width: 0; padding: 0 0 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); overflow: hidden; text-align: left; }
+.bib-tile:hover { border-color: var(--accent); }
+.bib-thumb { display: grid; place-items: center; height: 104px; margin-bottom: 8px; border-bottom: 1px solid var(--line); background: var(--side); overflow: hidden; }
+.bib-thumb img { width: 100%; height: 104px; object-fit: contain; padding: 8px; }
+.bib-ext { padding: 4px 10px; border: 1px solid var(--control); border-radius: 6px; background: var(--raised); color: var(--soft); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; }
+.bib-name, .bib-sub { display: block; max-width: 100%; padding: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bib-name { font-size: 0.85rem; font-weight: 600; }
+.bib-sub { color: var(--soft); font-size: 0.74rem; }
+
+/* janelas */
+.bib-dialog { width: min(820px, calc(100vw - 32px)); padding: 16px 20px; }
+.bib-dialog[open] { display: flex; flex-direction: column; gap: 10px; }
+.bib-preview[open], .bib-editor[open] { height: min(680px, calc(100vh - 32px)); }
+.bib-dialog-head { display: flex; align-items: center; gap: 8px; }
+.bib-dialog-head h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bib-where { overflow-wrap: anywhere; }
+.bib-content { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.bib-content > * { flex: none; }
+.bib-content pre { max-height: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bib-content .table { overflow-x: auto; }
+.bib-image { display: block; max-width: 100%; max-height: 100%; min-height: 0; margin: auto; object-fit: contain; }
+.bib-content > .bib-image { flex: 0 1 auto; }
+.bib-none { margin: auto; color: var(--soft); text-align: center; max-width: 44ch; }
+.bib-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.bib-message { flex: 1; min-width: 0; color: var(--soft); font-size: 0.82rem; }
+.bib-message.error { color: var(--bad); }
+.bib-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.bib-tabs button { display: inline-flex; align-items: baseline; gap: 8px; padding: 5px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--soft); font-family: var(--mono); font-size: 0.8rem; }
+.bib-tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--ink); }
+.bib-tabs small { font-family: "Segoe UI", system-ui, sans-serif; font-size: 0.7rem; }
+.bib-note { padding: 6px 10px; border-radius: var(--radius); background: var(--ask); color: var(--ask-ink); font-size: 0.8rem; }
+.bib-editor textarea { flex: 1; min-height: 120px; width: 100%; padding: 10px 12px; resize: none; font-family: var(--mono); font-size: 0.82rem; line-height: 1.55; }
+.bib-editor textarea:disabled { opacity: 0.6; }
+.bib-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--ask-line); border-radius: var(--radius); background: var(--ask); font-size: 0.85rem; }
+.bib-confirm span { flex: 1; }
+
+@media (max-width: 860px) {
+  #page:has(.bib) { padding-inline: 12px; }
+  .bib-search, .bib select { flex: 1; width: auto; min-width: 0; max-width: none; }
+  .bib-head h2 { flex-basis: 100%; }
+}

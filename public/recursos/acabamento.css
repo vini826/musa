@@ -1,0 +1,12 @@
+/* borda do painel da direita, que se arrasta */
+.resize-panel { position: fixed; top: 0; bottom: 0; z-index: 3; width: 8px; cursor: col-resize; touch-action: none; }
+.resize-panel::after { content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; transition: background-color 150ms 100ms; }
+.resize-panel:is(:hover, :focus-visible, :active)::after { background: var(--control); }
+.resize-panel:focus-visible { outline: none; }
+body.resizing { cursor: col-resize; user-select: none; }
+body.resizing iframe { pointer-events: none; }
+
+/* o tamanho que a pessoa arrastou vale mais que a largura sugerida por um recurso */
+@media (min-width: 1101px) {
+  :root[style*="--panel-wide"] #panel.diff-view { width: var(--panel-wide); }
+}

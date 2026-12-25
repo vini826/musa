@@ -1,0 +1,17 @@
+{
+  "name": "muse-web-programa",
+  "version": "0.1.0",
+  "description": "Janela própria do Muse Web (Electron)",
+  "main": "main.mjs",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "45.8.2",
+    "pe-library": "2.0.3",
+    "resedit": "3.1.1"
+  }
+}

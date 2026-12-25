@@ -1,0 +1,38 @@
+/* aprovar o plano */
+.conv-plan { font-size: 0.85rem; border-color: var(--accent); }
+.conv-plan h2 { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 650; }
+.conv-plan h2 .icon { color: var(--accent); }
+
+/* conversa paralela */
+.panel-body.conv-side { overflow: hidden; gap: 8px; }
+.conv-about .link { white-space: nowrap; }
+.conv-messages { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; }
+.conv-messages > * { flex: none; }
+.conv-messages .user { max-width: 92%; margin: 4px 0 0; }
+.conv-messages pre { max-width: 100%; }
+.conv-messages .card { margin: 0; padding: 10px 12px; }
+.conv-messages .card input[type="text"] { width: 100%; }
+.conv-tool { display: flex; gap: 8px; min-width: 0; color: var(--soft); font-size: 0.78rem; }
+.conv-tool span { flex: none; }
+.conv-tool code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conv-form { flex: none; display: flex; align-items: flex-end; gap: 6px; padding: 6px 6px 6px 8px; border: 1px solid var(--control); border-radius: 14px; background: var(--raised); }
+.conv-form:focus-within { border-color: var(--accent); }
+.conv-form textarea { flex: 1; min-width: 0; padding: 4px 2px; border: 0; background: none; resize: none; outline: none; line-height: 1.45; }
+.conv-form .send { flex: none; }
+
+/* cópias separadas */
+.conv-note { color: var(--ink); font-size: 0.85rem; }
+dialog.conv-copies { width: min(600px, calc(100vw - 32px)); }
+.conv-copies > * + * { margin-top: 10px; }
+.conv-copies h2 { margin-bottom: 0; }
+.conv-copies ul { max-height: min(400px, 52vh); overflow-y: auto; display: grid; gap: 8px; }
+.conv-copy { display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.conv-copy > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.conv-facts { color: var(--soft); font-size: 0.78rem; }
+.conv-facts.warn { color: var(--ask-ink); font-weight: 600; }
+.conv-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conv-copy .choices { justify-content: flex-end; margin-top: 4px; }
+.conv-confirm { flex: 1 1 100%; font-size: 0.82rem; }
+.conv-delete { color: var(--bad); }
+.conv-error { color: var(--bad); font-size: 0.82rem; }
+.conv-empty { padding: 14px 0; }

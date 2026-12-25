@@ -1,0 +1,17 @@
+/* Cartões do que o Muse pede ao programa e a faixa de liberação da pasta. Usa as cores de style.css. */
+#musa-pedidos { display: grid; gap: 8px; max-height: 50vh; overflow-y: auto; }
+#musa-pedidos:empty { display: none; }
+#musa-pedidos .musa-card { margin-bottom: 0; }
+.musa-card h2 { overflow-wrap: anywhere; }
+.musa-card pre { max-height: 140px; }
+.musa-card.feito, .musa-card.recusado, .musa-card.falhou { background: var(--raised); border-color: var(--line); }
+.musa-card > .link { justify-self: start; }
+.musa-label { margin-bottom: -6px; color: var(--soft); font-size: 0.75rem; font-weight: 600; }
+.musa-done { font-weight: 600; }
+.musa-login { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.musa-login a { text-decoration: none; }
+.musa-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; padding: 8px 12px; border: 1px dashed var(--control); border-radius: 12px; font-size: 0.82rem; color: var(--soft); }
+.musa-strip span { flex: 1; min-width: 200px; }
+.musa-dialog { font-size: 0.9rem; }
+.musa-dialog p { margin-bottom: 10px; }
+.musa-dialog pre { margin-bottom: 10px; max-height: 160px; white-space: pre-wrap; overflow-wrap: anywhere; }

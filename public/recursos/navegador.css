@@ -1,0 +1,32 @@
+/* Painel "Navegador" */
+.panel-body.web-body { padding: 0; gap: 0; overflow: hidden; }
+
+.web-bar { display: flex; align-items: center; gap: 2px; padding: 8px 8px 6px; }
+.web-bar .web-address { flex: 1; min-width: 0; margin: 0 4px; font-family: var(--mono); font-size: 0.78rem; }
+a.web-out { text-decoration: none; }
+
+.web-sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 0 10px 6px; }
+.web-size { min-height: 24px; padding: 1px 8px; border: 0; border-radius: 6px; background: none; color: var(--soft); font-size: 0.75rem; }
+.web-size:hover { background: var(--tint); color: var(--ink); }
+.web-size[aria-pressed="true"] { background: var(--tint); color: var(--accent); font-weight: 600; }
+.web-measure { margin-left: auto; color: var(--soft); font-size: 0.72rem; white-space: nowrap; }
+
+.web-stage { flex: 1; min-height: 0; overflow: hidden; border-top: 1px solid var(--line); }
+.web-device { width: 100%; height: 100%; overflow: hidden; }
+/* Páginas sem cor de fundo esperam branco, como num navegador. */
+.web-frame { display: block; width: 100%; height: 100%; border: 0; background: #fff; transform-origin: 0 0; }
+.web-stage[data-size]:not([data-size="fit"]) { padding: 12px; background: var(--side); }
+.web-stage[data-size]:not([data-size="fit"]) .web-device { margin: 0 auto; outline: 1px solid var(--control); border-radius: 4px; background: #fff; }
+
+.web-wait { padding: 16px; }
+.web-home { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; height: 100%; padding: 14px 16px; overflow-y: auto; }
+.web-home > * { flex: none; }
+.web-home a.button { color: inherit; text-decoration: none; }
+.web-home h3 { margin-top: 10px; color: var(--soft); font-size: 0.78rem; font-weight: 600; }
+.web-notice { align-self: stretch; padding: 9px 12px; border-radius: 8px; background: var(--ask); color: var(--ask-ink); font-size: 0.85rem; }
+.web-list { align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.web-item { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); text-align: left; font-size: 0.85rem; }
+.web-item:hover { background: var(--tint); }
+.web-item .icon { color: var(--soft); }
+.web-item-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.web-item small { flex: none; color: var(--soft); font-size: 0.72rem; }

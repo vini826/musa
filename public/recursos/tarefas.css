@@ -1,0 +1,74 @@
+/* Painel de tarefas e página de rotinas. Usa as cores de style.css. */
+
+/* botão do topo com algo rodando */
+.icon-button.tem-tarefa { position: relative; }
+.icon-button.tem-tarefa::after { content: ""; position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+
+/* painel */
+.tarefa-secao { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.tarefa-secao h3 { font-size: 0.78rem; font-weight: 600; color: var(--soft); }
+.tarefa { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); font-size: 0.82rem; }
+.tarefa-cabeca { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.tarefa-cabeca strong { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.tarefa-parar { flex: none; min-height: 26px; padding: 1px 9px 1px 7px; font-size: 0.78rem; }
+.tarefa-parar .icon { width: 13px; height: 13px; fill: currentColor; }
+.tarefa-estado { display: flex; align-items: center; gap: 7px; color: var(--soft); font-size: 0.76rem; }
+.tarefa-tempo::before { content: "·"; margin-right: 7px; }
+.tarefa-marca { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--control); }
+.tarefa-marca.ativa { background: var(--accent); animation: pulse 1.4s ease-in-out infinite; }
+.tarefa-marca.boa { background: var(--good); }
+.tarefa-marca.ruim { background: var(--bad); }
+.tarefa-marca.atencao { background: var(--ask-line); }
+.tarefa-comando { display: block; max-height: 74px; overflow: auto; padding: 6px 8px; border-radius: 6px; background: var(--side); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.74rem; }
+.tarefa-objetivo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; color: var(--soft); font-size: 0.78rem; }
+.tarefa-mais summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: var(--soft); font-size: 0.76rem; }
+.tarefa-mais summary::-webkit-details-marker { display: none; }
+.tarefa-mais summary .icon { width: 11px; transition: transform 150ms ease-out; }
+.tarefa-mais[open] summary .icon { transform: rotate(90deg); }
+.tarefa-mais pre { margin-top: 6px; max-height: 220px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.74rem; }
+.tarefa-vazio { display: grid; gap: 6px; padding: 4px; }
+
+/* página de rotinas */
+.rotinas { max-width: 730px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.rotinas-topo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.rotinas-topo p { color: var(--soft); }
+.rotinas-aviso { display: flex; gap: 10px; padding: 10px 14px; border: 1px solid var(--ask-line); border-radius: 10px; background: var(--ask); font-size: 0.84rem; }
+.rotinas-aviso .icon { margin-top: 3px; color: var(--ask-ink); }
+.rotinas-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.rotinas-vazio { padding: 28px 16px; border: 1px dashed var(--control); border-radius: 12px; color: var(--soft); text-align: center; }
+.rotina { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }
+.rotina-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rotina-cabeca h3 { min-width: 0; font-size: 0.98rem; font-weight: 650; overflow-wrap: anywhere; }
+.rotina.desligada h3, .rotina.desligada .rotina-pedido { color: var(--soft); }
+.rotina-chave { flex: none; display: flex; align-items: center; gap: 6px; color: var(--soft); font-size: 0.8rem; cursor: pointer; }
+.rotina-resumo { color: var(--soft); font-size: 0.8rem; }
+.rotina-pedido { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-line; overflow-wrap: anywhere; font-size: 0.87rem; }
+.rotina dl { display: grid; gap: 2px; font-size: 0.82rem; }
+.rotina-par { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; }
+.rotina-par dt { color: var(--soft); }
+.rotina-par dd { margin: 0; }
+.rotina-situacao.terminou { color: var(--good); }
+.rotina-situacao.rodando { color: var(--accent); font-weight: 600; }
+.rotina-situacao.esperando { color: var(--ask-ink); font-weight: 600; }
+.rotina-situacao:is(.falhou, .perdida) { color: var(--bad); }
+.rotina-alerta { color: var(--ask-ink); font-size: 0.8rem; overflow-wrap: anywhere; }
+.rotina-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.rotina-folga { flex: 1; }
+
+/* janela de criar e editar */
+.rotina-dialogo > p { margin-bottom: 14px; font-size: 0.9rem; }
+.rotina-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.rotina-campo { display: grid; gap: 4px; min-width: 0; }
+.rotina-campo > span, .rotina-form legend { font-size: 0.8rem; font-weight: 600; }
+.rotina-form :is(input[type="text"], input[type="date"], input[type="time"], input[type="number"], select, textarea) { width: 100%; min-height: 32px; padding: 4px 10px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--raised); color: var(--ink); }
+.rotina-form :is(input[type="date"], input[type="time"], input[type="number"], input[type="text"], select) { height: 34px; }
+.rotina-form textarea { padding: 8px 10px; resize: vertical; }
+.rotina-linha { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.rotina-linha > * { flex: 1 1 130px; }
+.rotina-dias div { display: flex; flex-wrap: wrap; gap: 6px; }
+.rotina-dias label { display: flex; align-items: center; gap: 5px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+.rotina-erro { color: var(--bad); font-size: 0.85rem; }
+
+@media (max-width: 860px) {
+  #page .rotina-folga { display: none; }
+}

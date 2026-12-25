@@ -1,0 +1,13 @@
+/* Cartão de instalação da mudança no programa e a janela com o que muda. Usa as cores de style.css. */
+#musa-instalacao { max-height: 55vh; overflow-y: auto; }
+#musa-instalacao:empty { display: none; }
+.musa-install.instalado, .musa-install.recusado, .musa-install.falhou { background: var(--raised); border-color: var(--line); }
+.musa-install > .link { justify-self: start; }
+.musa-files { margin: 0; padding-left: 18px; font-size: 0.82rem; overflow-wrap: anywhere; }
+.musa-versao { width: min(760px, 92vw); max-height: 85vh; }
+.musa-versao h2 { margin-bottom: 10px; }
+.musa-versao .choices, .musa-versao .musa-files { margin-bottom: 10px; }
+.musa-changes { max-height: 60vh; overflow: auto; margin-bottom: 10px; }
+.musa-changes summary { cursor: pointer; padding: 4px 0; overflow-wrap: anywhere; }
+.musa-changes pre { max-height: none; font-size: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.musa-changes .hunk { color: var(--soft); }
